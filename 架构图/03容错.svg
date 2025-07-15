@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+  <title>03 容错｜断流恢复状态机 · 幂等对账 · 模型降级 · 离线</title>
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F4E60"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#157347"/></marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A5B06"/></marker>
+    <marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F4E60"/></marker>
+    <marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B2FB3"/></marker>
+    <marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E6B66"/></marker>
+  </defs>
+  
+  <rect x="0" y="0" width="1600" height="900" rx="0" fill="#F5F7FB"/>
+  <text x="48" y="58" font-size="38" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 24 1504 48" data-role="title" data-w="980.5">03 容错｜断流恢复状态机 · 幂等对账 · 模型降级 · 离线</text>
+  <line class="rule" x1="48" y1="108" x2="1552" y2="108" stroke="#D5DDE8" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="48" y="94" font-size="21" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="48 74 1504 28" data-role="sub" data-w="1006.5">10 态机 · 5 条续播规则 · 幂等键去重 · 降级不越权：断流按 last_acked 续播，离线下只做本地模板与只读</text>
+  <rect x="48" y="854" width="566.656" height="36" rx="18" fill="#FDECEA" stroke="#B42318" stroke-width="1.6"/>
+  <text x="66" y="880" font-size="20" font-weight="700" fill="#B42318" text-anchor="start" data-frame="48 854 566.656 36" data-role="foot" data-w="473.8">边界：设计推演，非真机实测；高风险自动执行阻断</text>
+  <text x="1552" y="880" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="end" data-frame="1240 854 312 36" data-role="foot" data-w="243.4">架构图集 · 第 3 页 / 共 4 页</text>
+  <rect x="48" y="120" width="1504" height="360" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <text x="70" y="146" font-size="24" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 120 1504 360" data-role="body" data-w="330.5">A · 断流恢复状态机（10 态）</text>
+  <text x="1530" y="146" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="end" data-frame="48 120 1504 360" data-role="body" data-w="271.8">离线 T01 验证 7/7 · 真机未测</text>
+  <rect x="100" y="206" width="200" height="72" rx="10" fill="#E2F3F1" stroke="#0E6B66" stroke-width="2.2"/>
+  <text x="200" y="236" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="middle" data-frame="100 206 200 72" data-role="body" data-w="57.7">IDLE</text>
+  <text x="200" y="262" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="100 206 200 72" data-role="body" data-w="80.0">空闲待命</text>
+  <rect x="332" y="206" width="200" height="72" rx="10" fill="#E2F3F1" stroke="#0E6B66" stroke-width="2.2"/>
+  <text x="432" y="236" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="middle" data-frame="332 206 200 72" data-role="body" data-w="129.8">LISTENING</text>
+  <text x="432" y="262" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="332 206 200 72" data-role="body" data-w="101.2">唤醒 / 监听</text>
+  <rect x="564" y="206" width="200" height="72" rx="10" fill="#E9EAFB" stroke="#3B3FA8" stroke-width="2.2"/>
+  <text x="664" y="236" font-size="20" font-weight="700" fill="#3B3FA8" text-anchor="middle" data-frame="564 206 200 72" data-role="body" data-w="115.4">THINKING</text>
+  <text x="664" y="262" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="564 206 200 72" data-role="body" data-w="100.0">理解与核验</text>
+  <rect x="796" y="206" width="200" height="72" rx="10" fill="#E9EAFB" stroke="#3B3FA8" stroke-width="2.2"/>
+  <text x="896" y="236" font-size="20" font-weight="700" fill="#3B3FA8" text-anchor="middle" data-frame="796 206 200 72" data-role="body" data-w="115.4">PLANNING</text>
+  <text x="896" y="262" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="796 206 200 72" data-role="body" data-w="140.0">规划（只提案）</text>
+  <rect x="1028" y="206" width="264" height="72" rx="10" fill="#F1E9FA" stroke="#6B2FB3" stroke-width="2.2"/>
+  <text x="1160" y="236" font-size="20" font-weight="700" fill="#6B2FB3" text-anchor="middle" data-frame="1028 206 264 72" data-role="body" data-w="213.4">WAITING_CONFIRM</text>
+  <text x="1160" y="262" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="1028 206 264 72" data-role="body" data-w="148.6">等待确认 X0–X3</text>
+  <rect x="1324" y="206" width="200" height="72" rx="10" fill="#E7F4EC" stroke="#157347" stroke-width="2.2"/>
+  <text x="1424" y="236" font-size="20" font-weight="700" fill="#157347" text-anchor="middle" data-frame="1324 206 200 72" data-role="body" data-w="115.4">SPEAKING</text>
+  <text x="1424" y="262" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="1324 206 200 72" data-role="body" data-w="101.2">播报 / 续播</text>
+  <line class="edge" x1="303" y1="242" x2="329" y2="242" stroke="#3F4E60" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <line class="edge" x1="535" y1="242" x2="561" y2="242" stroke="#3F4E60" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <line class="edge" x1="767" y1="242" x2="793" y2="242" stroke="#3F4E60" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <line class="edge" x1="999" y1="242" x2="1025" y2="242" stroke="#3F4E60" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <line class="edge" x1="1295" y1="242" x2="1321" y2="242" stroke="#3F4E60" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <rect x="120" y="372" width="240" height="80" rx="10" fill="#EDF1F6" stroke="#3F4E60" stroke-width="2.2"/>
+  <text x="240" y="402" font-size="20" font-weight="700" fill="#3F4E60" text-anchor="middle" data-frame="120 372 240 80" data-role="body" data-w="72.1">ERROR</text>
+  <text x="240" y="428" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="120 372 240 80" data-role="body" data-w="100.0">上报后重置</text>
+  <rect x="640" y="372" width="260" height="80" rx="10" fill="#FCF1DF" stroke="#9A5B06" stroke-width="2.2"/>
+  <text x="770" y="402" font-size="20" font-weight="700" fill="#9A5B06" text-anchor="middle" data-frame="640 372 260 80" data-role="body" data-w="199.0">DEGRADED_LOCAL</text>
+  <text x="770" y="428" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="640 372 260 80" data-role="body" data-w="163.8">离线模板 · 不越权</text>
+  <rect x="1048" y="372" width="240" height="80" rx="10" fill="#E8EFFD" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="1168" y="402" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" data-frame="1048 372 240 80" data-role="body" data-w="144.2">RECOVERING</text>
+  <text x="1168" y="428" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="1048 372 240 80" data-role="body" data-w="143.8">重连对账 · 续播</text>
+  <rect x="1324" y="372" width="200" height="80" rx="10" fill="#FDECEA" stroke="#B42318" stroke-width="2.2"/>
+  <text x="1424" y="402" font-size="20" font-weight="700" fill="#B42318" text-anchor="middle" data-frame="1324 372 200 80" data-role="body" data-w="158.6">INTERRUPTED</text>
+  <text x="1424" y="428" font-size="20" font-weight="400" fill="#16202C" text-anchor="middle" data-frame="1324 372 200 80" data-role="body" data-w="121.2">断流 / 被打断</text>
+  <line class="edge" x1="1424" y1="280" x2="1424" y2="369" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-red)"/>
+  <text x="1468" y="322" font-size="20" font-weight="400" fill="#B42318" text-anchor="start" data-frame="1464 300 56 28" data-role="body" data-w="40.0">断流</text>
+  <line class="edge" x1="1321" y1="412" x2="1292" y2="412" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-blue)"/>
+  <polyline class="edge" points="1168,371 1168,332 1456,332 1456,281" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-blue)"/>
+  <text x="1200" y="324" font-size="20" font-weight="400" fill="#1D4ED8" text-anchor="start" data-frame="1196 302 186 26" data-role="body" data-w="179.6">按 last_acked 续播</text>
+  <line class="edge" x1="1044" y1="412" x2="904" y2="412" stroke="#9A5B06" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+  <text x="974" y="404" font-size="20" font-weight="400" fill="#9A5B06" text-anchor="middle" data-frame="934 384 80 24" data-role="body" data-w="40.0">降级</text>
+  <line class="edge" x1="636" y1="412" x2="364" y2="412" stroke="#3F4E60" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <text x="500" y="404" font-size="20" font-weight="400" fill="#3F4E60" text-anchor="middle" data-frame="438 384 124 24" data-role="body" data-w="80.0">重试失败</text>
+  <polyline class="edge" points="770,452 770,468 80,468 80,242 97,242" fill="none" stroke="#9A5B06" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+  <text x="380" y="460" font-size="20" font-weight="400" fill="#9A5B06" text-anchor="start" data-frame="376 440 230 26" data-role="body" data-w="222.4">本地模板播报后回 IDLE</text>
+  <line class="edge" x1="290" y1="370" x2="290" y2="281" stroke="#3F4E60" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <text x="306" y="326" font-size="20" font-weight="400" fill="#3F4E60" text-anchor="start" data-frame="302 304 204 28" data-role="body" data-w="182.4">上报后重置回 IDLE</text>
+  <polyline class="edge" points="1424,206 1424,168 200,168 200,203" fill="none" stroke="#157347" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+  <text x="720" y="162" font-size="20" font-weight="400" fill="#157347" text-anchor="middle" data-frame="576 140 290 26" data-role="body" data-w="195.2">播报完成 → 回 IDLE</text>
+  <rect x="48" y="496" width="480" height="332" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="48" y="496" width="480" height="6" rx="3" fill="#1D4ED8"/>
+  <text x="68" y="532" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="269.4">B · 幂等对账（至多一次）</text>
+  <text x="68" y="566" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="415.6">① 每帧带 seq · 客户端 ACK · 存 last_acked</text>
+  <text x="68" y="596" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="399.6">② 重连只报 last_acked，只补其后未确认帧</text>
+  <text x="68" y="626" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="312.8">③ 按 seq 去重，重复投递直接丢弃</text>
+  <text x="68" y="656" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="419.2">④ 在途工具不自动重试：同幂等键重试 → 返回</text>
+  <text x="68" y="683" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="385.4">原回执（至多一次 at-most-once，去重 2 </text>
+  <text x="68" y="710" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="212.8">次）；同键异参 → 拒绝</text>
+  <text x="68" y="740" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="48 496 480 332" data-role="body" data-w="388.8">⑤ 轨迹合法并回到 IDLE；撤权即在途丢弃</text>
+  <rect x="548" y="496" width="464" height="332" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="548" y="496" width="464" height="6" rx="3" fill="#6B2FB3"/>
+  <text x="568" y="532" font-size="22" font-weight="700" fill="#6B2FB3" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="382.7">C · 模型故障降级（只提案，不掌权）</text>
+  <text x="568" y="566" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="334.0">主模型超时 / 错误 → 能力目录切备用</text>
+  <text x="568" y="593" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="186.0">（MG7-ADAPTER）</text>
+  <text x="568" y="623" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="403.6">解析失配 → rebind 前工具闸门 blocked=1、</text>
+  <text x="568" y="650" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="58.0">调用 0</text>
+  <text x="568" y="680" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="312.8">全部不可用 → 只读降级，不给方向</text>
+  <text x="568" y="710" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="400.0">模型只提案：权限、确认、幂等、审计归代码</text>
+  <text x="568" y="740" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="548 496 464 332" data-role="body" data-w="380.0">降级不越权：不升确认级别、不跳过三道闸</text>
+  <rect x="1032" y="496" width="520" height="332" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="1032" y="496" width="520" height="6" rx="3" fill="#0E6B66"/>
+  <text x="1052" y="532" font-size="22" font-weight="700" fill="#0E6B66" text-anchor="start" data-frame="1032 496 520 332" data-role="body" data-w="306.1">D · 离线（眼镜 + 手机/主机）</text>
+  <text x="1052" y="566" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1032 496 520 332" data-role="body" data-w="466.8">眼镜：本地策略缓存 ≤24h、版本化，只放 X0/X1；</text>
+  <text x="1052" y="593" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1032 496 520 332" data-role="body" data-w="285.6">唤醒 / VAD / 占位音 / 瞬时反馈</text>
+  <text x="1052" y="623" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1032 496 520 332" data-role="body" data-w="388.6">手机：离线档 O0–O3、接续缓存、模板播报</text>
+  <text x="1052" y="653" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1032 496 520 332" data-role="body" data-w="440.0">原则：离线只做本地模板与只读，不做授权裁决；</text>
+  <text x="1052" y="680" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1032 496 520 332" data-role="body" data-w="239.6">恢复后按 last_acked 续播</text>
+</svg>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+  <title>02 运行时｜一次「读路牌 → 空间理解 → 触发工具」的泳道时序</title>
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F4E60"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#157347"/></marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A5B06"/></marker>
+    <marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F4E60"/></marker>
+    <marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B2FB3"/></marker>
+    <marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E6B66"/></marker>
+  </defs>
+  
+  <rect x="0" y="0" width="1600" height="900" rx="0" fill="#F5F7FB"/>
+  <text x="48" y="58" font-size="38" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 24 1504 48" data-role="title" data-w="1125.7">02 运行时｜一次「读路牌 → 空间理解 → 触发工具」的泳道时序</text>
+  <line class="rule" x1="48" y1="108" x2="1552" y2="108" stroke="#D5DDE8" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="48" y="94" font-size="21" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="48 74 1504 28" data-role="sub" data-w="1317.8">数据面（WebRTC/RTP）与控制面（WS/QUIC · seq/ACK）分离；闸 A 内容核验 → 闸 B 服务资格 → 闸 C 动作授权，不可观测即保守降级</text>
+  <rect x="48" y="854" width="566.656" height="36" rx="18" fill="#FDECEA" stroke="#B42318" stroke-width="1.6"/>
+  <text x="66" y="880" font-size="20" font-weight="700" fill="#B42318" text-anchor="start" data-frame="48 854 566.656 36" data-role="foot" data-w="473.8">边界：设计推演，非真机实测；高风险自动执行阻断</text>
+  <text x="1552" y="880" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="end" data-frame="1240 854 312 36" data-role="foot" data-w="243.4">架构图集 · 第 2 页 / 共 4 页</text>
+  <text x="1461" y="149" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1461 130 91 28" data-role="legend" data-w="91.0">出口·建议</text>
+  <rect x="1437" y="134" width="18" height="18" rx="3" fill="#157347"/>
+  <text x="1313.4" y="149" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1313.4 130 101.6 28" data-role="legend" data-w="101.6">闸 C / 降级</text>
+  <rect x="1289.4" y="134" width="18" height="18" rx="3" fill="#B42318"/>
+  <text x="1227" y="149" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1227 130 40.4 28" data-role="legend" data-w="40.4">闸 B</text>
+  <rect x="1203" y="134" width="18" height="18" rx="3" fill="#6B2FB3"/>
+  <text x="1140.6" y="149" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1140.6 130 40.4 28" data-role="legend" data-w="40.4">闸 A</text>
+  <rect x="1116.6" y="134" width="18" height="18" rx="3" fill="#9A5B06"/>
+  <text x="1034.6" y="149" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1034.6 130 60 28" data-role="legend" data-w="60.0">控制面</text>
+  <rect x="1010.6" y="134" width="18" height="18" rx="3" fill="#3F4E60"/>
+  <text x="928.6" y="149" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="928.6 130 60 28" data-role="legend" data-w="60.0">数据面</text>
+  <rect x="904.6" y="134" width="18" height="18" rx="3" fill="#1D4ED8"/>
+  <text x="822.6" y="149" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="822.6 130 60 28" data-role="legend" data-w="60.0">端采集</text>
+  <rect x="798.6" y="134" width="18" height="18" rx="3" fill="#0E6B66"/>
+  <rect x="128" y="156" width="320" height="42" rx="10" fill="#0E6B66" stroke="#0E6B66" stroke-width="2"/>
+  <text x="142" y="185" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" data-frame="128 156 320 42" data-role="lane" data-w="242.5">L0 眼镜 · 语音/视觉采集</text>
+  <rect x="128" y="198" width="320" height="590" rx="0" fill="#F1F4F9" stroke="#D5DDE8" stroke-width="1.2"/>
+  <rect x="492" y="156" width="320" height="42" rx="10" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="506" y="185" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" data-frame="492 156 320 42" data-role="lane" data-w="233.8">L1 手机/主机 · 近场 C2</text>
+  <rect x="492" y="198" width="320" height="590" rx="0" fill="#F1F4F9" stroke="#D5DDE8" stroke-width="1.2"/>
+  <rect x="856" y="156" width="320" height="42" rx="10" fill="#3B3FA8" stroke="#3B3FA8" stroke-width="2"/>
+  <text x="870" y="185" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" data-frame="856 156 320 42" data-role="lane" data-w="264.1">L2 云接入 · 数据面/控制面</text>
+  <rect x="856" y="198" width="320" height="590" rx="0" fill="#F1F4F9" stroke="#D5DDE8" stroke-width="1.2"/>
+  <rect x="1220" y="156" width="320" height="42" rx="10" fill="#6B2FB3" stroke="#6B2FB3" stroke-width="2"/>
+  <text x="1234" y="185" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" data-frame="1220 156 320 42" data-role="lane" data-w="203.1">L3 认知 · L4 三道闸</text>
+  <rect x="1220" y="198" width="320" height="590" rx="0" fill="#F1F4F9" stroke="#D5DDE8" stroke-width="1.2"/>
+  <text x="84" y="220" font-size="22" font-weight="700" fill="#16202C" text-anchor="middle" data-frame="48 196 72 56" data-role="time" data-w="29.0">T1</text>
+  <text x="84" y="246" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="middle" data-frame="48 196 72 56" data-role="time" data-w="40.0">唤醒</text>
+  <text x="84" y="292" font-size="22" font-weight="700" fill="#16202C" text-anchor="middle" data-frame="48 268 72 56" data-role="time" data-w="29.0">T2</text>
+  <text x="84" y="318" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="middle" data-frame="48 268 72 56" data-role="time" data-w="60.0">数据面</text>
+  <text x="84" y="364" font-size="22" font-weight="700" fill="#16202C" text-anchor="middle" data-frame="48 340 72 56" data-role="time" data-w="29.0">T3</text>
+  <text x="84" y="390" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="middle" data-frame="48 340 72 56" data-role="time" data-w="60.0">控制面</text>
+  <text x="84" y="436" font-size="22" font-weight="700" fill="#16202C" text-anchor="middle" data-frame="48 412 72 74" data-role="time" data-w="29.0">T4</text>
+  <text x="84" y="462" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="middle" data-frame="48 412 72 74" data-role="time" data-w="40.4">闸 A</text>
+  <text x="84" y="534" font-size="22" font-weight="700" fill="#16202C" text-anchor="middle" data-frame="48 510 72 74" data-role="time" data-w="29.0">T5</text>
+  <text x="84" y="560" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="middle" data-frame="48 510 72 74" data-role="time" data-w="40.4">闸 B</text>
+  <text x="84" y="632" font-size="22" font-weight="700" fill="#16202C" text-anchor="middle" data-frame="48 608 72 74" data-role="time" data-w="29.0">T6</text>
+  <text x="84" y="658" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="middle" data-frame="48 608 72 74" data-role="time" data-w="40.4">闸 C</text>
+  <text x="84" y="730" font-size="22" font-weight="700" fill="#16202C" text-anchor="middle" data-frame="48 706 72 74" data-role="time" data-w="29.0">T7</text>
+  <text x="84" y="756" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="middle" data-frame="48 706 72 74" data-role="time" data-w="40.0">出口</text>
+  <rect x="136" y="196" width="304" height="56" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="136" y="196" width="6" height="56" rx="3" fill="#0E6B66"/>
+  <text x="152" y="220" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="start" data-frame="136 196 304 56" data-role="body" data-w="257.1">语音唤醒 · VAD · 隐私联锁</text>
+  <rect x="136" y="268" width="304" height="56" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="136" y="268" width="6" height="56" rx="3" fill="#1D4ED8"/>
+  <text x="152" y="292" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="start" data-frame="136 268 304 56" data-role="body" data-w="234.6">采帧 + 音频块 · 帧带 seq</text>
+  <rect x="500" y="268" width="304" height="56" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="500" y="268" width="6" height="56" rx="3" fill="#1D4ED8"/>
+  <text x="516" y="292" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="start" data-frame="500 268 304 56" data-role="body" data-w="189.3">接续缓存 · 近场补位</text>
+  <rect x="864" y="268" width="304" height="56" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="864" y="268" width="6" height="56" rx="3" fill="#1D4ED8"/>
+  <text x="880" y="292" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="start" data-frame="864 268 304 56" data-role="body" data-w="248.8">媒体面 WebRTC/RTP 收帧</text>
+  <line class="edge" x1="452" y1="296" x2="486" y2="296" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-blue)"/>
+  <line class="edge" x1="816" y1="296" x2="850" y2="296" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-blue)"/>
+  <rect x="136" y="340" width="304" height="56" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="136" y="340" width="6" height="56" rx="3" fill="#3F4E60"/>
+  <text x="152" y="364" font-size="20" font-weight="700" fill="#3F4E60" text-anchor="start" data-frame="136 340 304 56" data-role="body" data-w="207.6">ACK 上报 last_acked</text>
+  <rect x="500" y="340" width="304" height="56" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="500" y="340" width="6" height="56" rx="3" fill="#3F4E60"/>
+  <text x="516" y="364" font-size="20" font-weight="700" fill="#3F4E60" text-anchor="start" data-frame="500 340 304 56" data-role="body" data-w="204.8">控制面中继 WS/QUIC</text>
+  <rect x="864" y="340" width="304" height="56" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="864" y="340" width="6" height="56" rx="3" fill="#3F4E60"/>
+  <text x="880" y="364" font-size="20" font-weight="700" fill="#3F4E60" text-anchor="start" data-frame="864 340 304 56" data-role="body" data-w="206.0">重连只补其后未确认帧</text>
+  <line class="edge" x1="452" y1="368" x2="486" y2="368" stroke="#3F4E60" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <line class="edge" x1="816" y1="368" x2="850" y2="368" stroke="#3F4E60" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-slate)"/>
+  <rect x="1228" y="268" width="304" height="128" rx="10" fill="#F7F9FC" stroke="#A9B6C6" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="1244" y="300" font-size="20" font-weight="700" fill="#4C5D70" text-anchor="start" data-frame="1228 268 304 128" data-role="body" data-w="185.4">闸前：只传输与会话</text>
+  <text x="1244" y="326" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="1228 268 304 128" data-role="body" data-w="161.2">不触达模型 / 工具</text>
+  <text x="1244" y="352" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="1228 268 304 128" data-role="body" data-w="178.4">闸门全摆在 L4 判定</text>
+  <rect x="864" y="412" width="304" height="74" rx="10" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="864" y="412" width="6" height="74" rx="3" fill="#3B3FA8"/>
+  <text x="880" y="436" font-size="20" font-weight="700" fill="#3B3FA8" text-anchor="start" data-frame="864 412 304 74" data-role="body" data-w="189.5">感知候选 + 空间理解</text>
+  <text x="880" y="459" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="864 412 304 74" data-role="body" data-w="242.4">定位 · POI · 对照 → 锚点</text>
+  <rect x="1228" y="412" width="304" height="74" rx="10" fill="#FCF1DF" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="1228" y="412" width="6" height="74" rx="3" fill="#9A5B06"/>
+  <text x="1244" y="436" font-size="20" font-weight="700" fill="#9A5B06" text-anchor="start" data-frame="1228 412 304 74" data-role="body" data-w="130.6">闸 A 内容核验</text>
+  <text x="1244" y="459" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1228 412 304 74" data-role="body" data-w="236.8">无锚点 → 只读 + 不给方向</text>
+  <line class="edge" x1="1176" y1="449" x2="1214" y2="449" stroke="#9A5B06" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+  <rect x="1228" y="510" width="304" height="74" rx="10" fill="#F1E9FA" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="1228" y="510" width="6" height="74" rx="3" fill="#6B2FB3"/>
+  <text x="1244" y="534" font-size="20" font-weight="700" fill="#6B2FB3" text-anchor="start" data-frame="1228 510 304 74" data-role="body" data-w="130.6">闸 B 服务资格</text>
+  <text x="1244" y="557" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1228 510 304 74" data-role="body" data-w="257.0">unknown → 降级，不给方向</text>
+  <text x="1244" y="580" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1228 510 304 74" data-role="body" data-w="238.8">ineligible → 拒（零地名）</text>
+  <line class="edge" x1="1380" y1="488" x2="1380" y2="506" stroke="#6B2FB3" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-violet)"/>
+  <rect x="1228" y="608" width="304" height="74" rx="10" fill="#FDECEA" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="1228" y="608" width="6" height="74" rx="3" fill="#B42318"/>
+  <text x="1244" y="632" font-size="20" font-weight="700" fill="#B42318" text-anchor="start" data-frame="1228 608 304 74" data-role="body" data-w="130.6">闸 C 动作授权</text>
+  <text x="1244" y="655" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1228 608 304 74" data-role="body" data-w="216.6">撤权 · 定位失效 → 拒绝</text>
+  <text x="1244" y="678" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1228 608 304 74" data-role="body" data-w="223.8">全过也只出建议 · 不执行</text>
+  <line class="edge" x1="1380" y1="586" x2="1380" y2="604" stroke="#B42318" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-red)"/>
+  <rect x="1228" y="706" width="304" height="74" rx="10" fill="#E7F4EC" stroke="#D5DDE8" stroke-width="1.4"/>
+  <rect x="1228" y="706" width="6" height="74" rx="3" fill="#157347"/>
+  <text x="1244" y="730" font-size="20" font-weight="700" fill="#157347" text-anchor="start" data-frame="1228 706 304 74" data-role="body" data-w="156.6">T6 唯一工具出口</text>
+  <text x="1244" y="753" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1228 706 304 74" data-role="body" data-w="207.6">幂等键 · 确认门 · 审计</text>
+  <text x="1244" y="776" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="1228 706 304 74" data-role="body" data-w="258.2">executed=False · 只回建议</text>
+  <line class="edge" x1="1380" y1="684" x2="1380" y2="702" stroke="#157347" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-green)"/>
+  <rect x="136" y="412" width="304" height="236" rx="10" fill="#F8FBFA" stroke="#0E6B66" stroke-width="2.0" stroke-dasharray="7 5"/>
+  <rect x="136" y="412" width="6" height="236" rx="3" fill="#0E6B66"/>
+  <text x="152" y="436" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="start" data-frame="136 412 304 236" data-role="body" data-w="227.8">断流 / 降级（安全姿态）</text>
+  <text x="152" y="459" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="136 412 304 236" data-role="body" data-w="204.0">占位音 + 本地模板播报</text>
+  <text x="152" y="482" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="136 412 304 236" data-role="body" data-w="180.8">本地策略缓存 ≤24h</text>
+  <text x="152" y="505" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="136 412 304 236" data-role="body" data-w="198.8">只放 X0 / X1，不越权</text>
+  <text x="152" y="528" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="136 412 304 236" data-role="body" data-w="160.0">恢复后按位点续播</text>
+  <text x="152" y="551" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="136 412 304 236" data-role="body" data-w="180.0">撤权后在途重试丢弃</text>
+  <rect x="500" y="412" width="304" height="236" rx="10" fill="#F8FBFA" stroke="#0E6B66" stroke-width="2.0" stroke-dasharray="7 5"/>
+  <rect x="500" y="412" width="6" height="236" rx="3" fill="#0E6B66"/>
+  <text x="516" y="436" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="start" data-frame="500 412 304 236" data-role="body" data-w="177.2">在线时（L1 接续）</text>
+  <text x="516" y="459" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="500 412 304 236" data-role="body" data-w="200.0">缓存未确认帧与上下文</text>
+  <text x="516" y="482" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="500 412 304 236" data-role="body" data-w="220.0">断流：上报最后确认位点</text>
+  <text x="516" y="505" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="500 412 304 236" data-role="body" data-w="200.0">按序号去重，重复丢弃</text>
+  <text x="516" y="528" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="500 412 304 236" data-role="body" data-w="220.0">不整段重发、不重发请求</text>
+  <text x="516" y="551" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="500 412 304 236" data-role="body" data-w="160.0">手机不是权限主体</text>
+  <rect x="864" y="510" width="304" height="236" rx="10" fill="#FAFAFE" stroke="#3B3FA8" stroke-width="2.0" stroke-dasharray="7 5"/>
+  <rect x="864" y="510" width="6" height="236" rx="3" fill="#3B3FA8"/>
+  <text x="880" y="534" font-size="20" font-weight="700" fill="#3B3FA8" text-anchor="start" data-frame="864 510 304 236" data-role="body" data-w="170.6">会话与审计（L2）</text>
+  <text x="880" y="557" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="864 510 304 236" data-role="body" data-w="240.4">R4-ORCH 单写者 + 检查点</text>
+  <text x="880" y="580" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="864 510 304 236" data-role="body" data-w="160.0">每步审计，可追溯</text>
+  <text x="880" y="603" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="864 510 304 236" data-role="body" data-w="180.0">重连后状态轨迹合法</text>
+  <text x="880" y="626" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="864 510 304 236" data-role="body" data-w="180.0">并最终回到空闲状态</text>
+  <text x="880" y="649" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="864 510 304 236" data-role="body" data-w="237.6">策略不可达 → fail-closed</text>
+  <polyline class="edge" points="1380,780 1380,822 288,822 288,784" fill="none" stroke="#157347" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+  <text x="834" y="812" font-size="20" font-weight="400" fill="#157347" text-anchor="middle" data-frame="430 792 808 26" data-role="body" data-w="671.2">播报回传：TTS 流式下行，seq/ACK 续播（断流 → 按 last_acked 续播）</text>
+</svg>

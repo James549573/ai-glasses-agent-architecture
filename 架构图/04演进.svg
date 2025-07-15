@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+  <title>04 演进｜模型与国产算力 · 资产版本化 · 评测灰度 · 整组回滚</title>
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F4E60"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#157347"/></marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A5B06"/></marker>
+    <marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F4E60"/></marker>
+    <marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B2FB3"/></marker>
+    <marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E6B66"/></marker>
+  </defs>
+  
+  <rect x="0" y="0" width="1600" height="900" rx="0" fill="#F5F7FB"/>
+  <text x="48" y="58" font-size="38" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 24 1504 48" data-role="title" data-w="1097.9">04 演进｜模型与国产算力 · 资产版本化 · 评测灰度 · 整组回滚</text>
+  <line class="rule" x1="48" y1="108" x2="1552" y2="108" stroke="#D5DDE8" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="48" y="94" font-size="21" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="48 74 1504 28" data-role="sub" data-w="1028.0">能力目录 + 适配器 + 路由别名不写死厂商；Prompt / 工具 / 索引 / 配置随 Release Set 整组灰度、整组回滚</text>
+  <rect x="48" y="854" width="566.656" height="36" rx="18" fill="#FDECEA" stroke="#B42318" stroke-width="1.6"/>
+  <text x="66" y="880" font-size="20" font-weight="700" fill="#B42318" text-anchor="start" data-frame="48 854 566.656 36" data-role="foot" data-w="473.8">边界：设计推演，非真机实测；高风险自动执行阻断</text>
+  <text x="1552" y="880" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="end" data-frame="1240 854 312 36" data-role="foot" data-w="243.4">架构图集 · 第 4 页 / 共 4 页</text>
+  <rect x="48" y="120" width="668" height="350" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="48" y="120" width="668" height="6" rx="3" fill="#6B2FB3"/>
+  <text x="68" y="154" font-size="22" font-weight="700" fill="#6B2FB3" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="246.8">A · 模型与国产算力演进</text>
+  <text x="68" y="188" font-size="20" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="168.9">能力目录 + 适配器</text>
+  <text x="68" y="214" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="617.4">MG7-CATALOG/ADAPTER/route_alias · 不写死厂商，千言不消歧</text>
+  <text x="68" y="244" font-size="20" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="350.2">国产算力三情景（设计情景，非实测）</text>
+  <text x="68" y="270" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="550.8">S-A 高替代 / S-B 中替代 / S-C 低替代（设计推演，非实测）</text>
+  <text x="68" y="300" font-size="20" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="103.0">端云再切分</text>
+  <text x="68" y="326" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="576.4">端侧只驻唤醒 / 占位音 / 策略缓存 + 按需 0.6B；不落常驻大模型</text>
+  <text x="68" y="356" font-size="20" font-weight="700" fill="#16202C" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="103.0">切换与退役</text>
+  <text x="68" y="382" font-size="20" font-weight="400" fill="#4C5D70" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="537.6">影子回归 → 金标对比 → 切 route_alias → 旧别名保留回滚</text>
+  <text x="68" y="418" font-size="20" font-weight="400" fill="#9A5B06" text-anchor="start" data-frame="48 120 668 350" data-role="body" data-w="579.0">精度/时延/成本基准 B-10 待验证 · 国产算力为情景推演，非实测</text>
+  <rect x="48" y="486" width="668" height="342" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="48" y="486" width="668" height="6" rx="3" fill="#1D4ED8"/>
+  <text x="68" y="520" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="start" data-frame="48 486 668 342" data-role="body" data-w="428.0">B · 版本化四件套（可灰度、可整组回滚）</text>
+  <rect x="68" y="532" width="306" height="134" rx="12" fill="#FAFBFD" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="68" y="532" width="6" height="134" rx="3" fill="#1D4ED8"/>
+  <text x="86" y="562" font-size="21" font-weight="700" fill="#1D4ED8" text-anchor="start" data-frame="68 532 306 134" data-role="body" data-w="132.2">Prompt 资产</text>
+  <text x="86" y="592" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="68 532 306 134" data-role="body" data-w="248.0">版本号 + 适配器 + 影子回归</text>
+  <text x="86" y="618" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="68 532 306 134" data-role="body" data-w="240.0">未登记 vendor 或越界标题</text>
+  <text x="86" y="644" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="68 532 306 134" data-role="body" data-w="251.2">→ fail-closed，回稳定组合</text>
+  <rect x="388" y="532" width="306" height="134" rx="12" fill="#FAFBFD" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="388" y="532" width="6" height="134" rx="3" fill="#6B2FB3"/>
+  <text x="406" y="562" font-size="21" font-weight="700" fill="#6B2FB3" text-anchor="start" data-frame="388 532 306 134" data-role="body" data-w="129.1">工具 schema</text>
+  <text x="406" y="592" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="388 532 306 134" data-role="body" data-w="247.6">版本化注册 · 幂等键 · 审计</text>
+  <text x="406" y="618" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="388 532 306 134" data-role="body" data-w="243.8">同键异参拒绝 · 撤权即丢弃</text>
+  <text x="406" y="644" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="388 532 306 134" data-role="body" data-w="230.8">rebind 前闸门 blocked=1</text>
+  <rect x="68" y="678" width="306" height="134" rx="12" fill="#FAFBFD" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="68" y="678" width="6" height="134" rx="3" fill="#0E6B66"/>
+  <text x="86" y="708" font-size="21" font-weight="700" fill="#0E6B66" text-anchor="start" data-frame="68 678 306 134" data-role="body" data-w="95.6">RAG 索引</text>
+  <text x="86" y="738" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="68 678 306 134" data-role="body" data-w="184.0">影子构建 + 金标对比</text>
+  <text x="86" y="764" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="68 678 306 134" data-role="body" data-w="248.6">cutover 留旧版 · 异常不删</text>
+  <text x="86" y="790" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="68 678 306 134" data-role="body" data-w="245.0">不原地覆盖 · alias 可回 v1</text>
+  <rect x="388" y="678" width="306" height="134" rx="12" fill="#FAFBFD" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="388" y="678" width="6" height="134" rx="3" fill="#9A5B06"/>
+  <text x="406" y="708" font-size="21" font-weight="700" fill="#9A5B06" text-anchor="start" data-frame="388 678 306 134" data-role="body" data-w="152.7">配置 / 策略缓存</text>
+  <text x="406" y="738" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="388 678 306 134" data-role="body" data-w="259.6">≤24h 版本化，只放 X0 / X1</text>
+  <text x="406" y="764" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="388 678 306 134" data-role="body" data-w="237.6">策略不可达 → fail-closed</text>
+  <text x="406" y="790" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="388 678 306 134" data-role="body" data-w="231.6">随 Release Set 整组回滚</text>
+  <rect x="740" y="120" width="812" height="280" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="740" y="120" width="812" height="6" rx="3" fill="#157347"/>
+  <text x="760" y="154" font-size="22" font-weight="700" fill="#157347" text-anchor="start" data-frame="740 120 812 280" data-role="body" data-w="434.4">C · 发布流水线：评测 → 灰度 → 整组回滚</text>
+  <line class="rule" x1="756" y1="199" x2="756" y2="391" stroke="#B9C5D3" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="778" cy="199" r="15" fill="#157347"/>
+  <text x="778" y="206" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" data-frame="763 184 30 30" data-role="badge" data-w="11.9">1</text>
+  <text x="808" y="206" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 176 812 46" data-role="body" data-w="366.2">评测门禁：132 行台账 · 19/19 回归全过</text>
+  <circle cx="778" cy="247" r="15" fill="#157347"/>
+  <text x="778" y="254" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" data-frame="763 232 30 30" data-role="badge" data-w="11.9">2</text>
+  <text x="808" y="254" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 224 812 46" data-role="body" data-w="409.6">影子 / 灰度：Release Set（20 组）按批放量</text>
+  <circle cx="778" cy="295" r="15" fill="#157347"/>
+  <text x="778" y="302" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" data-frame="763 280 30 30" data-role="badge" data-w="11.9">3</text>
+  <text x="808" y="302" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 272 812 46" data-role="body" data-w="403.2">观测：四黄金信号 + 变更失败率 CFR 0.1000</text>
+  <circle cx="778" cy="343" r="15" fill="#9A5B06"/>
+  <text x="778" y="350" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" data-frame="763 328 30 30" data-role="badge" data-w="11.9">4</text>
+  <text x="808" y="350" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 320 812 46" data-role="body" data-w="264.4">坏变更判定：坏变更 2/2 拦截</text>
+  <circle cx="778" cy="391" r="15" fill="#B42318"/>
+  <text x="778" y="398" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" data-frame="763 376 30 30" data-role="badge" data-w="11.9">5</text>
+  <text x="808" y="398" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 368 812 46" data-role="body" data-w="443.2">整组回滚：回上一稳定 Release Set（2/2 成功）</text>
+  <rect x="740" y="416" width="812" height="208" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="740" y="416" width="812" height="6" rx="3" fill="#0E6B66"/>
+  <text x="760" y="450" font-size="22" font-weight="700" fill="#0E6B66" text-anchor="start" data-frame="740 416 812 208" data-role="body" data-w="428.0">D · 质量反馈闭环（失败样本回流评测集）</text>
+  <rect x="762" y="472" width="168" height="68" rx="10" fill="#E2F3F1" stroke="#0E6B66" stroke-width="2"/>
+  <text x="846" y="514" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="middle" data-frame="762 472 168 68" data-role="body" data-w="123.6">线上失败样本</text>
+  <line class="edge" x1="933" y1="506" x2="957" y2="506" stroke="#0E6B66" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-teal)"/>
+  <rect x="960" y="472" width="168" height="68" rx="10" fill="#E2F3F1" stroke="#0E6B66" stroke-width="2"/>
+  <text x="1044" y="514" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="middle" data-frame="960 472 168 68" data-role="body" data-w="127.7">评测集 + 金标</text>
+  <line class="edge" x1="1131" y1="506" x2="1155" y2="506" stroke="#0E6B66" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-teal)"/>
+  <rect x="1158" y="472" width="168" height="68" rx="10" fill="#E2F3F1" stroke="#0E6B66" stroke-width="2"/>
+  <text x="1242" y="514" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="middle" data-frame="1158 472 168 68" data-role="body" data-w="82.4">回归门禁</text>
+  <line class="edge" x1="1329" y1="506" x2="1353" y2="506" stroke="#0E6B66" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah-teal)"/>
+  <rect x="1356" y="472" width="168" height="68" rx="10" fill="#E2F3F1" stroke="#0E6B66" stroke-width="2"/>
+  <text x="1440" y="514" font-size="20" font-weight="700" fill="#0E6B66" text-anchor="middle" data-frame="1356 472 168 68" data-role="body" data-w="145.4">资产 / 模型升版</text>
+  <polyline class="edge" points="1440,540 1440,566 846,566 846,544" fill="none" stroke="#0E6B66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-teal)"/>
+  <text x="1143" y="590" font-size="20" font-weight="400" fill="#0E6B66" text-anchor="middle" data-frame="786 572 720 26" data-role="body" data-w="506.8">反馈回流：线上差评 / 纠偏 → 新样本入评测集 → 再门禁</text>
+  <rect x="740" y="640" width="812" height="188" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.6"/>
+  <rect x="740" y="640" width="812" height="6" rx="3" fill="#9A5B06"/>
+  <text x="760" y="674" font-size="22" font-weight="700" fill="#9A5B06" text-anchor="start" data-frame="740 640 812 188" data-role="body" data-w="201.4">E · 整组回滚与边界</text>
+  <text x="760" y="706" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 640 812 188" data-role="body" data-w="723.2">整组：模型别名 + Prompt + 工具 schema + 索引 alias + 配置，一起切、一起回</text>
+  <text x="760" y="738" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 640 812 188" data-role="body" data-w="617.2">触发：灰度指标劣化超阈 → 回上一稳定组；坏变更 2/2 离线拦截回滚</text>
+  <text x="760" y="770" font-size="20" font-weight="400" fill="#16202C" text-anchor="start" data-frame="740 640 812 188" data-role="body" data-w="727.6">待办：国产卡精度/时延/成本（B-10）、真实切换演练未做；[实测]=0，产品阻断</text>
+</svg>
