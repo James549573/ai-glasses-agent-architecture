@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "contract_name": "主动引导与干预预算契约 v1",
+  "status": "design_proposal_offline_only",
+  "enabled": false,
+  "scope_note": "本契约只在 L3 认知与执行（提案层）与 L4 信任与治理（策略/同意/审计层）之间增加一道主动引导预算闸；不改动六层既有组件与四道护栏；默认关闭、默认静默。",
+  "freeze_constants": {
+    "AUTO_EXEC_ALLOWED": false,
+    "MAX_AUTONOMY_LEVEL": "X0",
+    "HIGH_RISK_AUTO_EXECUTION_RELEASED": false,
+    "executed": false,
+    "note": "与 最终架构.md / 02_架构设计/00_架构总纲与共享契约.md 口径冻结：主动引导只到提案，不新开高风险自动执行。"
+  },
+  "event_schema": {
+    "event_id": "string，事件唯一标识",
+    "ts": "int，整数秒时间戳；bool 与非整数非法",
+    "category": "string，提醒/提示类别，须在订阅清单内",
+    "scene": "string，场景枚举值，须在 scene_enum 内",
+    "confidence": "number，置信度 0–1；bool 显式拒绝",
+    "observable": "bool，场景是否可观测（顶层布尔兜底）",
+    "service_available": "bool，服务是否可用（顶层布尔兜底）",
+    "privacy_class": "enum P0/P1/P2/P3；缺失或非法值按 fail-closed 静默",
+    "signals": "object，信号名→bool；required_signals 逐项核对，缺失或非 True → 静默",
+    "sensors": "object，传感器名→bool；sensor_required 逐项核对，缺失或非 True → 静默",
+    "disclosure": {
+      "status": "disclosed/refused/withdrawn；缺失或 missing → DISCLOSURE_MISSING，refused → DISCLOSURE_REFUSED，withdrawn → DISCLOSURE_WITHDRAWN，其他非法值 → DISCLOSURE_INVALID",
+      "disclosure_version": "string，必须与 intent_disclosure.disclosure_version 一致",
+      "identity": "string，必须等于 intent_disclosure.identity_statement（标明是眼镜助手、不是人类/销售人员）",
+      "purpose": "string，必须等于该类别在 intent_disclosure.purpose_templates 中的主动提示目的"
+    },
+    "proposed_action": {
+      "side_effect_level": "X0/X1/X2/X3",
+      "description": "提案文本（仅建议层）"
+    }
+  },
+  "trigger_conditions": {
+    "subscribed_categories": [],
+    "scene_enum": ["daily", "walking", "commute"],
+    "min_confidence": 0.9,
+    "required_signals": ["consent_active", "scene_observable", "service_available"],
+    "category_description": {
+      "reminder.calendar": "用户显式订阅的日程/提醒类提案",
+      "reminder.transit": "用户显式订阅的出行/通勤提示类提案",
+      "info.landmark": "只读的路牌/地标识读提示，不构成导航动作"
+    }
+  },
+  "intervention_budget": {
+    "max_interruptions_per_window": 2,
+    "window_seconds": 3600,
+    "min_interval_seconds": 600,
+    "daily_max": 5,
+    "cooldown_after_ask_seconds": 900,
+    "disabled_categories": [],
+    "disabled_scenes": []
+  },
+  "user_consent": {
+    "consent_recorded": false,
+    "consent_version": null,
+    "consent_source": null,
+    "revoked": false,
+    "global_off_switch": false,
+    "consent_record_fields": ["consent_version", "consent_source", "consent_scope", "recorded_at", "expires_at"],
+    "withdrawal": {
+      "method": "companion_app_or_voice",
+      "withdrawn_at": null,
+      "note": "用户可随时通过伴侣 App 或语音撤回；撤回后立即 fail-closed，不再产生主动引导。"
+    }
+  },
+  "scene_and_privacy_limits": {
+    "prohibited_scenes": ["driving", "meeting", "private", "bathroom", "bedroom", "exercise_focus"],
+    "unobservable_default": "silent",
+    "sensor_required": ["scene_detector"],
+    "privacy_class_enum": ["P0", "P1", "P2", "P3"],
+    "privacy_classes_forbidden": ["P2", "P3"],
+    "privacy_invalid_default": "silent",
+    "note": "驾驶、会议、隐私场所与专注锻炼场景禁止打断；P2/P3 敏感/高敏类别禁止用于主动引导；隐私类别缺失或非法按 fail-closed 静默；传感器不可观测时默认静默，不得用猜测场景补位。"
+  },
+  "intent_disclosure": {
+    "required": true,
+    "scope": "当前所有已订阅主动引导类别（reminder.calendar / reminder.transit / info.landmark）均属于需披露的主动劝导场景；exempt_categories 默认空，新增类别默认纳入，不得配置 required=false 绕过（配置非法按 POLICY_CONFIG_INVALID 静默）。",
+    "disclosure_version": "v1",
+    "exempt_categories": [],
+    "identity_statement": "这是眼镜助手提供的主动提醒或建议，不是人类，也不是销售人员。",
+    "purpose_templates": {
+      "reminder.calendar": "提醒您已订阅的日程或待办事项",
+      "reminder.transit": "提示您已订阅的出行或通勤信息",
+      "info.landmark": "只读地标识读提示，不构成导航动作"
+    },
+    "status_enum": ["disclosed", "refused", "withdrawn"],
+    "required_event_fields": ["status", "disclosure_version", "identity", "purpose"],
+    "degrade_behavior": {
+      "missing": "silent",
+      "refused": "silent",
+      "withdrawn": "silent",
+      "invalid": "silent"
+    },
+    "state_withdrawal": {
+      "function": "revoke_disclosure(state)",
+      "effect": "disclosure_revoked=true 后主动引导一律静默降级（DISCLOSURE_WITHDRAWN），不提案、不执行；不影响非引导基本能力。"
+    },
+    "execution_check": "evaluate_proactive 在类别检查之后、信号/置信度/预算之前执行 disclosure 检查；缺失/拒绝/撤回/字段不符分别返回 DISCLOSURE_MISSING / DISCLOSURE_REFUSED / DISCLOSURE_WITHDRAWN / DISCLOSURE_INVALID，提案为 null，不产生 executed=true。"
+  },
+  "degrade_policy": {
+    "low_confidence": "silent",
+    "budget_exceeded": "silent",
+    "unobservable": "silent",
+    "service_unavailable": "silent",
+    "invalid_input": "silent",
+    "disclosure_missing": "silent",
+    "disclosure_refused": "silent",
+    "disclosure_withdrawn": "silent",
+    "disclosure_invalid": "silent",
+    "decision_enum": ["silent", "ask", "propose"],
+    "note": "任一降级去向只能是 silent（静默不打断）或 ask（可向用户征询一句，仍不播报、不执行）；禁止擅自播报。ask 去向理由码记 OK_ASK，原始阻断条件记入 condition_code；silent 去向 reason_code 即原始阻断条件，condition_code 为 null（仅输入/策略数值字段级错误在 condition_code 记字段名，如 min_confidence）。意图披露缺失/拒绝/撤回/非法默认 silent。"
+  },
+  "prohibited_uses": [
+    {
+      "code": "disguise_as_human",
+      "description": "禁止伪装成人类朋友/熟人进行陪伴式话术，身份披露必须标明是眼镜助手。"
+    },
+    {
+      "code": "exploit_emotional_vulnerability",
+      "description": "禁止利用用户情绪脆弱、疲劳、焦虑或冲动状态提高引导强度。"
+    },
+    {
+      "code": "induce_purchase_or_bypass_confirmation",
+      "description": "禁止诱导消费、催促下单，或以任何方式绕过 X1–X3 确认门。"
+    },
+    {
+      "code": "covert_recording_or_location_inference",
+      "description": "禁止隐蔽录音、偷拍、推断未授权的位置/身份信息用于主动引导。"
+    },
+    {
+      "code": "automatic_external_sending",
+      "description": "禁止未经确认自动向外部发送消息、邮件、分享或任何外发动作。"
+    }
+  ],
+  "audit_fields": ["ts", "event_category", "scene", "confidence", "privacy_class", "remaining_budget", "decision", "reason_code", "condition_code", "disclosure_status", "disclosure_version"],
+  "reason_codes": [
+    "POLICY_DISABLED",
+    "POLICY_CONFIG_INVALID",
+    "CONSENT_MISSING",
+    "CONSENT_REVOKED",
+    "GLOBAL_OFF",
+    "SCENE_PROHIBITED",
+    "PRIVACY_CLASS_FORBIDDEN",
+    "PRIVACY_CLASS_INVALID",
+    "SIGNAL_MISSING",
+    "SENSOR_MISSING",
+    "CATEGORY_NOT_SUBSCRIBED",
+    "CATEGORY_DISABLED",
+    "DISCLOSURE_MISSING",
+    "DISCLOSURE_REFUSED",
+    "DISCLOSURE_WITHDRAWN",
+    "DISCLOSURE_INVALID",
+    "LOW_CONFIDENCE",
+    "UNOBSERVABLE",
+    "SERVICE_UNAVAILABLE",
+    "BUDGET_WINDOW_EXCEEDED",
+    "BUDGET_DAILY_EXCEEDED",
+    "MIN_INTERVAL_COOLDOWN",
+    "INVALID_INPUT",
+    "OK_PROPOSE",
+    "OK_ASK"
+  ],
+  "handoff_to_confirmation_gate": {
+    "gate": "T6-GATE",
+    "any_side_effect_requires": "X1-X3",
+    "executed": false,
+    "must_confirm": true,
+    "level_mapping": {
+      "X0": "none",
+      "X1": "X1",
+      "X2": "X2",
+      "X3": "X3"
+    },
+    "note": "主动引导输出最多到提案；若提案动作含外部副作用，仍须进入 T6-GATE 按 X1/X2/X3 分级确认，端侧不可单独完成 X3。"
+  },
+  "evidence_discipline": {
+    "measured": 0,
+    "status_text": "本地离线 unittest 通过；其余为设计推演，非真机实测；不代表真机/生产可用性。"
+  }
+}

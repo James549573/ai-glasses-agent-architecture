@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "enabled": false,
+  "trigger_conditions": {
+    "subscribed_categories": [],
+    "scene_enum": ["daily", "walking", "commute"],
+    "min_confidence": 0.9,
+    "required_signals": ["consent_active", "scene_observable", "service_available"]
+  },
+  "intervention_budget": {
+    "max_interruptions_per_window": 2,
+    "window_seconds": 3600,
+    "min_interval_seconds": 600,
+    "daily_max": 5,
+    "cooldown_after_ask_seconds": 900,
+    "disabled_categories": [],
+    "disabled_scenes": []
+  },
+  "user_consent": {
+    "consent_recorded": false,
+    "consent_version": null,
+    "consent_source": null,
+    "revoked": false,
+    "global_off_switch": false,
+    "consent_record_fields": ["consent_version", "consent_source", "consent_scope", "recorded_at", "expires_at"],
+    "withdrawal": {
+      "method": "companion_app_or_voice",
+      "withdrawn_at": null
+    }
+  },
+  "scene_and_privacy_limits": {
+    "prohibited_scenes": ["driving", "meeting", "private", "bathroom", "bedroom", "exercise_focus"],
+    "unobservable_default": "silent",
+    "sensor_required": ["scene_detector"],
+    "privacy_class_enum": ["P0", "P1", "P2", "P3"],
+    "privacy_classes_forbidden": ["P2", "P3"],
+    "privacy_invalid_default": "silent"
+  },
+  "intent_disclosure": {
+    "required": true,
+    "disclosure_version": "v1",
+    "exempt_categories": [],
+    "identity_statement": "这是眼镜助手提供的主动提醒或建议，不是人类，也不是销售人员。",
+    "purpose_templates": {
+      "reminder.calendar": "提醒您已订阅的日程或待办事项",
+      "reminder.transit": "提示您已订阅的出行或通勤信息",
+      "info.landmark": "只读地标识读提示，不构成导航动作"
+    },
+    "status_enum": ["disclosed", "refused", "withdrawn"],
+    "required_event_fields": ["status", "disclosure_version", "identity", "purpose"],
+    "degrade_behavior": {
+      "missing": "silent",
+      "refused": "silent",
+      "withdrawn": "silent",
+      "invalid": "silent"
+    },
+    "note": "需披露的主动劝导场景（当前所有已订阅主动引导类别，exempt_categories 为空）在提案前必须已向用户披露这是眼镜助手及主动提示目的；缺失、拒绝、撤回、字段不符一律安全降级为静默，不提案、不执行。仅约束主动引导，不影响非引导基本能力。"
+  },
+  "degrade_policy": {
+    "low_confidence": "silent",
+    "budget_exceeded": "silent",
+    "unobservable": "silent",
+    "service_unavailable": "silent",
+    "invalid_input": "silent",
+    "disclosure_missing": "silent",
+    "disclosure_refused": "silent",
+    "disclosure_withdrawn": "silent",
+    "disclosure_invalid": "silent"
+  },
+  "prohibited_uses": [
+    "disguise_as_human",
+    "exploit_emotional_vulnerability",
+    "induce_purchase_or_bypass_confirmation",
+    "covert_recording_or_location_inference",
+    "automatic_external_sending"
+  ],
+  "audit_fields": ["ts", "event_category", "scene", "confidence", "privacy_class", "remaining_budget", "decision", "reason_code", "condition_code", "disclosure_status", "disclosure_version"],
+  "handoff_to_confirmation_gate": {
+    "gate": "T6-GATE",
+    "any_side_effect_requires": "X1-X3",
+    "executed": false,
+    "must_confirm": true,
+    "level_mapping": {
+      "X0": "none",
+      "X1": "X1",
+      "X2": "X2",
+      "X3": "X3"
+    }
+  }
+}
